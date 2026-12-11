@@ -182,6 +182,12 @@
     "decrease_font_size": {
         "message": "Schriftgröße verringern"
     },
+    "auto_fullscreen": {
+        "message": "Vollbild automatisch aktivieren"
+    },
+    "auto_fullscreen_option_sub_label": {
+        "message": "Aktiviert beim Abspielen eines Videos den Vollbildmodus, sofern der Browser dies erlaubt. Bei Bedarf mit dem Player interagieren, um es erneut zu versuchen."
+    },
     "theater_mode": {
         "message": "Kinomodus"
     },
