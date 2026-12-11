@@ -182,6 +182,12 @@
     "decrease_font_size": {
         "message": "Diminuir o texto"
     },
+    "auto_fullscreen": {
+        "message": "Ativar tela cheia automaticamente"
+    },
+    "auto_fullscreen_option_sub_label": {
+        "message": "Ativa a tela cheia ao reproduzir um vídeo quando o navegador permite. Se necessário, interaja com o player para tentar novamente."
+    },
     "theater_mode": {
         "message": "Modo Teatro"
     },

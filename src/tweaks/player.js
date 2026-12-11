@@ -2008,6 +2008,95 @@ ytTweaks.tweaks.push(function (settings) {
 		};
 	}
 
+	if (settings.autoFullscreen && window === window.top) {
+		let videoId = ytTweaks.autoFullscreen?.videoId;
+		let entered = ytTweaks.autoFullscreen?.entered ?? false;
+		let pending = false;
+		let active = true;
+
+		function getVideoId() {
+			return location.pathname === '/watch' ? new URLSearchParams(location.search).get('v') : null;
+		}
+
+		function updateVideoId() {
+			const id = getVideoId();
+			if (id !== videoId) {
+				videoId = id;
+				entered = false;
+			}
+			return id;
+		}
+
+		function getFullscreenElement() {
+			return document.fullscreenElement || document.mozFullScreenElement || document.webkitFullscreenElement;
+		}
+
+		function handleFullscreenChange() {
+			const id = updateVideoId();
+			const player = document.getElementById('movie_player');
+			if (id && player && getFullscreenElement() === player) entered = true;
+		}
+
+		async function autoFullscreen(e) {
+			const id = updateVideoId();
+			if (!active || !id || entered || pending || document.hidden) return;
+
+			const player = document.getElementById('movie_player');
+			const video = player?.querySelector('video');
+			if (!player || !video || video.paused) return;
+			if (e?.type === 'play' || e?.type === 'playing') {
+				if (e.target !== video) return;
+			}
+
+			// Retry only on real interactions with the player, not unrelated page clicks.
+			if (e?.type === 'click' || e?.type === 'keydown') {
+				if (!e.isTrusted || !player.contains(e.target)) return;
+				if (e.target.closest?.('.ytp-fullscreen-button, input, textarea, [contenteditable]')) return;
+				if (e.type === 'keydown' && (e.repeat || ['Escape', 'F11', 'f', 'F'].includes(e.key))) return;
+			}
+
+			const fullscreenElement = getFullscreenElement();
+			if (fullscreenElement === player || player.classList.contains('ytp-fullscreen')) {
+				entered = true;
+				return;
+			}
+			if (fullscreenElement) return;
+
+			const requestFullscreen = player.requestFullscreen || player.mozRequestFullScreen || player.webkitRequestFullscreen;
+			if (typeof requestFullscreen !== 'function') return;
+
+			pending = true;
+			try {
+				await requestFullscreen.call(player);
+				if (active && getVideoId() === id && getFullscreenElement() === player) entered = true;
+			} catch {
+				// Browsers can reject requests without transient user activation.
+				// Leave the video unlocked so another playback or gesture can retry.
+			} finally {
+				pending = false;
+			}
+		}
+
+		const events = ['play', 'playing', 'yt-navigate-finish', 'click', 'keydown'];
+		const fullscreenEvents = ['fullscreenchange', 'mozfullscreenchange', 'webkitfullscreenchange'];
+		for (const event of events) document.addEventListener(event, autoFullscreen, true);
+		for (const event of fullscreenEvents) document.addEventListener(event, handleFullscreenChange, true);
+
+		ytTweaks.autoFullscreen = {
+			get videoId() { return videoId; },
+			get entered() { return entered; },
+			storageChanged() {
+				active = false;
+				for (const event of events) document.removeEventListener(event, autoFullscreen, true);
+				for (const event of fullscreenEvents) document.removeEventListener(event, handleFullscreenChange, true);
+			}
+		};
+
+		autoFullscreen();
+	} else {
+		delete ytTweaks.autoFullscreen;
+	}
+
 	if (settings.autoTheaterMode) {
 		document.addEventListener('yt-navigate-finish', function(e) {
 			e.target.dispatch({type:'SET_IS_THEATER_MODE', payload:{isTheaterMode:true}});

@@ -182,6 +182,12 @@
     "decrease_font_size": {
         "message": "Decrease font size"
     },
+    "auto_fullscreen": {
+        "message": "Automatically enable fullscreen"
+    },
+    "auto_fullscreen_option_sub_label": {
+        "message": "Enter fullscreen on video playback when the browser allows it. If needed, interact with the player to retry."
+    },
     "theater_mode": {
         "message": "Theater mode"
     },
