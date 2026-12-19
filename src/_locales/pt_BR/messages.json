@@ -110,6 +110,9 @@
     "hide": {
         "message": "Esconder"
     },
+    "auto_hide": {
+        "message": "Esconder automaticamente"
+    },
     "hide_in_overflow_menu": {
         "message": "Esconder no menu flutuante"
     },
@@ -671,9 +674,6 @@
     },
     "hide_video_controls_on_pause_seek": {
         "message": "Controles do vídeo ao pausar ou avançar/voltar no vídeo"
-    },
-    "show_video_end_cards_on_hover_pause": {
-        "message": "Mostrar ao pausar ou passar mouse sobre o vídeo"
     },
     "video_description": {
         "message": "Descrição do vídeo"

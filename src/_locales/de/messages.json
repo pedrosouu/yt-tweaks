@@ -110,6 +110,9 @@
     "hide": {
         "message": "Ausblenden"
     },
+    "auto_hide": {
+        "message": "Automatische Ausblenden"
+    },
     "hide_in_overflow_menu": {
         "message": "Im Überlaufmenü ausblenden"
     },
@@ -671,9 +674,6 @@
     },
     "hide_video_controls_on_pause_seek": {
         "message": "Videosteuerung bei Pause/Spulen"
-    },
-    "show_video_end_cards_on_hover_pause": {
-        "message": "Bei Hover/Pause anzeigen"
     },
     "video_description": {
         "message": "Videobeschreibung"

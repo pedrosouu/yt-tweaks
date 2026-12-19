@@ -8,7 +8,7 @@
 }
 
 :root {
-    --accent: #5294e2;
+    --accent: #489aff;
     --navbar-width: 168px;
     --btn-height: 34px;
     --spacing: 6px;
@@ -18,12 +18,12 @@
     --main-bg: #efefef;
     --text: rgba(0, 0, 0, 0.87);
     --secondary-text: rgba(0, 0, 0, 0.55);
-    --red: rgb(255, 95, 95);
+    --red: rgb(255, 70, 70);
     --shadow-color: rgba(0, 0, 0, .3);
     --btn-bg: #fff;
     --btn-hover-bg: #e0e0e0;
     --btn-active-bg: #cfcfcf;
-    --trash-can: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="20px" height="24px" viewBox="0 0 24 24" fill="none"><path d="M7 4a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v2h4a1 1 0 1 1 0 2h-1.069l-.867 12.142A2 2 0 0 1 17.069 22H6.93a2 2 0 0 1-1.995-1.858L4.07 8H3a1 1 0 0 1 0-2h4V4zm2 2h6V4H9v2zM6.074 8l.857 12H17.07l.857-12H6.074zM10 10a1 1 0 0 1 1 1v6a1 1 0 1 1-2 0v-6a1 1 0 0 1 1-1zm4 0a1 1 0 0 1 1 1v6a1 1 0 1 1-2 0v-6a1 1 0 0 1 1-1z" fill="rgb(255, 95, 95)"/></svg>');
+    --trash-can: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="20px" height="24px" viewBox="0 0 24 24" fill="none"><path d="M7 4a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v2h4a1 1 0 1 1 0 2h-1.069l-.867 12.142A2 2 0 0 1 17.069 22H6.93a2 2 0 0 1-1.995-1.858L4.07 8H3a1 1 0 0 1 0-2h4V4zm2 2h6V4H9v2zM6.074 8l.857 12H17.07l.857-12H6.074zM10 10a1 1 0 0 1 1 1v6a1 1 0 1 1-2 0v-6a1 1 0 0 1 1-1zm4 0a1 1 0 0 1 1 1v6a1 1 0 1 1-2 0v-6a1 1 0 0 1 1-1z" fill="rgb(255, 70, 70)"/></svg>');
     padding: var(--spacing-2x);
     padding-top: calc(var(--btn-height) + var(--spacing-2x));
     box-sizing: border-box;
@@ -52,12 +52,11 @@ section {
         --main-bg: #121212;
         --text: rgba(255, 255, 255, 0.87);
         --secondary-text: rgba(255, 255, 255, 0.55);
-        --red: rgb(255, 95, 95);
+        --red: rgb(255, 20, 20);
         --shadow-color: rgba(0, 0, 0, .7);
         --btn-bg: #252525;
         --btn-hover-bg: #353535;
         --btn-active-bg: #454545;
-        --trash-can: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="20px" height="24px" viewBox="0 0 24 24" fill="none"><path d="M7 4a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v2h4a1 1 0 1 1 0 2h-1.069l-.867 12.142A2 2 0 0 1 17.069 22H6.93a2 2 0 0 1-1.995-1.858L4.07 8H3a1 1 0 0 1 0-2h4V4zm2 2h6V4H9v2zM6.074 8l.857 12H17.07l.857-12H6.074zM10 10a1 1 0 0 1 1 1v6a1 1 0 1 1-2 0v-6a1 1 0 0 1 1-1zm4 0a1 1 0 0 1 1 1v6a1 1 0 1 1-2 0v-6a1 1 0 0 1 1-1z" fill="rgb(255, 95, 95)"/></svg>');
     }
 
     :is(.popup, label) :is(button, input) {
@@ -259,15 +258,6 @@ button.icon {
     min-width: auto !important;
 }
 
-button.filled {
-    --btn-hover-bg: #3c87e2;
-    --btn-active-bg: #2076e0;
-    background-color: var(--accent) !important;
-    color: #fff;
-    fill: #fff !important;
-    outline-offset: 2px !important;
-}
-
 button.tinted {
     --btn-hover-bg: oklch(from currentcolor l c h / 0.15);
     --btn-active-bg: oklch(from currentcolor l c h / 0.1);
@@ -419,7 +409,7 @@ input[type="checkbox"]:after {
 }
 
 input[type="checkbox"]:checked:after {
-    background: #59d642;
+    background: #31ff5c;
 }
 
 input[type="checkbox"]:before {
