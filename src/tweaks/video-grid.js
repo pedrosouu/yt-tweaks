@@ -120,8 +120,8 @@ ytTweaks.tweaks.push(function (settings) {
     #avatar-container.ytd-rich-grid-media,
     .ytLockupMetadataViewModelAvatar,
     #home-page-skeleton .channel-avatar,
-    .channel-avatar.ytd-ghost-grid-renderer,
-    .ytdGhostGridViewModelChannelAvatar {
+    .ytdGhostGridRendererChannelAvatar,
+    .ytdGhostCardChannelAvatar {
       display: none !important;
     }
     `;
