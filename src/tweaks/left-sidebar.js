@@ -1,5 +1,30 @@
 ytTweaks.tweaks.push(function (settings) {
     if (settings.compactLeftSidebar) ytTweaks.sheet.textContent += `
+    /* For the new (maybe still experimental) sidebar*/
+    #expander-collapser-button.ytd-guide-collapsible-section-entry-renderer,
+    #section-items.ytd-guide-collapsible-section-entry-renderer:before {
+      display: none;
+    }
+
+    #section-items.ytd-guide-collapsible-section-entry-renderer {
+      margin: 0px !important;
+      padding: 0px !important;
+    }
+
+    ytd-guide-entry-renderer[has-trailing-button] tp-yt-paper-item.ytd-guide-entry-renderer {
+      padding: 0 12px;
+    }
+
+    ytd-guide-collapsible-section-entry-renderer[is-collapsible]:not(:last-of-type) #section-items-wrapper.ytd-guide-collapsible-section-entry-renderer {
+      visibility: visible;
+      grid-template-rows: initial;
+    }
+
+    ytd-guide-collapsible-section-entry-renderer[is-collapsible]:not(:last-of-type) #section-items.ytd-guide-collapsible-section-entry-renderer > .ytd-guide-collapsible-section-entry-renderer {
+      opacity: 1;
+    }
+    /* */
+
     ytd-app {
       --app-drawer-width: 82px;
     }
