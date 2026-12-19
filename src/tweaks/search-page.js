@@ -221,34 +221,19 @@ ytTweaks.tweaks.push(function (settings) {
           padding: 0;
         }
 
-        body[dir="ltr"] ytd-search :is(ytd-menu-renderer.ytd-video-renderer, .ytLockupMetadataViewModelMenuButton) {
+        ytd-search :is(ytd-menu-renderer.ytd-video-renderer, .ytLockupMetadataViewModelMenuButton) {
           position: absolute;
-          right: -12px;
+          inset-inline-end: -12px;
           margin: 4px 0 0 0;
         }
 
-        body[dir="ltr"] ytd-search #title-wrapper.ytd-video-renderer {
-          padding-right: 24px;
+        ytd-search #title-wrapper.ytd-video-renderer {
+          padding-inline-end: 24px;
         }
 
-        body[dir="ltr"] ytd-search .ytd-video-renderer:is(#title-wrapper, #channel-name, #badges, #buttons),
-        body[dir="ltr"] ytd-search ytd-video-meta-block.ytd-video-renderer {
-          padding-left: var(--yttw-hpp-display, 48px);
-        }
-
-        body[dir="rtl"] ytd-search :is(ytd-menu-renderer.ytd-video-renderer, .ytLockupMetadataViewModelMenuButton) {
-          position: absolute;
-          left: -12px;
-          margin: 4px 0 0 0;
-        }
-
-        body[dir="rtl"] ytd-search #title-wrapper.ytd-video-renderer {
-          padding-left: 24px;
-        }
-
-        body[dir="rtl"] ytd-search .ytd-video-renderer:is(#title-wrapper, #channel-name, #badges, #buttons),
-        body[dir="rtl"] ytd-search ytd-video-meta-block.ytd-video-renderer {
-          padding-right: var(--yttw-hpp-display, 48px);
+        ytd-search .ytd-video-renderer:is(#title-wrapper, #channel-name, #badges, #buttons),
+        ytd-search ytd-video-meta-block.ytd-video-renderer {
+          padding-inline-start: var(--yttw-hpp-display, 48px);
         }
 
         .yttw-channel-search-page #description-text.ytd-video-renderer {
@@ -334,24 +319,14 @@ ytTweaks.tweaks.push(function (settings) {
           max-width: 100%;
         }
 
-        .yttw-channel-search-page body[dir="ltr"] ytd-menu-renderer.ytd-video-renderer {
+        .yttw-channel-search-page ytd-menu-renderer.ytd-video-renderer {
           position: absolute;
-          right: -12px;
+          inset-inline-end: -12px;
           margin-top: 4px;
         }
 
-        .yttw-channel-search-page body[dir="ltr"] #meta.ytd-video-renderer {
-          padding-right: 24px;
-        }
-
-        .yttw-channel-search-page body[dir="rtl"] ytd-menu-renderer.ytd-video-renderer {
-          position: absolute;
-          left: -12px;
-          margin-top: 4px;
-        }
-
-        .yttw-channel-search-page body[dir="rtl"] #meta.ytd-video-renderer {
-          padding-left: 24px;
+        .yttw-channel-search-page #meta.ytd-video-renderer {
+          padding-inline-end: 24px;
         }
 
         ${settings.hideRightSidebar ? `

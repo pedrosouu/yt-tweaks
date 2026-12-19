@@ -144,17 +144,13 @@ search {
     gap: var(--spacing-2x);
 }
 
-[dir="ltr"] .search {
-    padding-left: calc(27px + var(--spacing)) !important;
-}
-
-[dir="rtl"] .search {
-    padding-right: calc(27px + var(--spacing)) !important;
+.search {
+    padding-inline-start: calc(27px + var(--spacing)) !important;
 }
 
 .searchIcon {
     position: absolute;
-    left: var(--spacing-2x);
+    inset-inline-start: var(--spacing-2x);
     top: 0px;
     cursor: text;
     fill: var(--secondary-text);
@@ -168,15 +164,10 @@ search {
     position: absolute;
     background: none !important;
     padding: 0 !important;
-    left: 10px;
+    inset-inline-start: 10px;
     min-width: auto;
     min-height: auto;
     transition: opacity .15s;
-}
-
-[dir="rtl"] :is(.clearSearch, .searchIcon) {
-    left: 0px;
-    right: 12px;
 }
 
 .clearSearch:hover {
@@ -390,20 +381,12 @@ label> :is(input, button) {
     flex-shrink: 0;
 }
 
-[dir="ltr"] .expandable label {
-    padding-left: calc(var(--spacing-4x) + var(--spacing-2x));
+.expandable label {
+    padding-inline-start: calc(var(--spacing-4x) + var(--spacing-2x));
 }
 
-[dir="ltr"] .expandable .expandable:not([matcher]) label {
-    padding-left: calc(var(--spacing-4x) * 3) !important;
-}
-
-[dir="rtl"] .expandable label {
-    padding-right: calc(var(--spacing-4x) + var(--spacing-2x));
-}
-
-[dir="rtl"] .expandable .expandable:not([matcher]) label {
-    padding-right: calc(var(--spacing-4x) * 3) !important;
+.expandable .expandable:not([matcher]) label {
+    padding-inline-start: calc(var(--spacing-4x) * 3) !important;
 }
 
 .subLabel {

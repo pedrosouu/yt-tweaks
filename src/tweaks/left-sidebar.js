@@ -9,12 +9,8 @@ ytTweaks.tweaks.push(function (settings) {
       width: 82px;
     }
   
-    body[dir=ltr] ytd-app[guide-persistent-and-visible] ytd-page-manager.ytd-app {
-      margin-left: var(--app-drawer-width);
-    }
-  
-    body[dir=rtl] ytd-app[guide-persistent-and-visible] ytd-page-manager.ytd-app {
-      margin-right: var(--app-drawer-width);
+    ytd-app[guide-persistent-and-visible] ytd-page-manager.ytd-app {
+      margin-inline-start: var(--app-drawer-width);
     }
   
     ytd-guide-section-renderer {
