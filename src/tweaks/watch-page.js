@@ -247,6 +247,14 @@ ytTweaks.tweaks.push(function (settings) {
         };
     }
 
+    if (settings.hideSidebar) ytTweaks.sheet.textContent += `
+    #secondary.ytd-watch-flexy,
+    #related.ytd-watch-flexy,
+    .watch-skeleton #secondary {
+      display: none !important;
+    }
+    `;
+
     if (settings.hideShorts4) ytTweaks.sheet.textContent += `
     ytd-watch-flexy ytd-reel-shelf-renderer {
       display: none !important;
